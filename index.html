@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공부 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 개인 공부 노트 — 차분하고 손때 묻은, 그러나 정돈된.
+   IDEA: 색인 탭이 붙은 줄 노트와 형광펜.
+   PICTURE: 펼쳐진 노트 위 과목 탭, 손글씨 메모와 형광펜 줄.
+   COLOUR and TYPE: 종이 흰색, 만년필 파랑 잉크, 형광 연두 한 점. Gothic A1 + Nanum Pen Script.
+   LAYOUT: 상단 내비, 노트 그림 히어로, 과목 탭 그리드, 최근 노트 목록, 공부 기록 잔디, 푸터. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf8,#11141c);--paper:light-dark(#ffffff,#181c27);
+--ink:light-dark(#1a1d24,#e8eaf0);--soft:light-dark(#5b6170,#9aa1b2);
+--line:light-dark(#dfe3ec,#2a3040);--pen:light-dark(#2340c8,#8ea2ff);
+--hl:light-dark(#e4f75a,#c9e03a);--hlink:#1a1d24;
+--rule:light-dark(#e7ecf7,#222838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.hand{font-family:"Nanum Pen Script",cursive;color:var(--pen)}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45% 90%,transparent 90%);color:inherit;padding:0 .1em}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center;flex:none}
+.logo i{width:22px;height:22px;border-radius:5px;background:var(--pen);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;left:5px;right:5px;top:8px;height:2px;background:var(--hl);box-shadow:0 5px 0 var(--hl)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--rule)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.12;margin:0 0 16px;font-weight:800;text-wrap:balance;letter-spacing:-.02em}
+.lead{font-size:17px;color:var(--soft);max-width:34em;margin:0 0 24px}
+.search{display:flex;gap:8px;max-width:440px}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:48px}
+.search input:focus{outline:none;border-color:var(--pen);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 22%,transparent)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
+.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.stats span{font-size:14px;color:var(--soft)}
+.fig{position:relative;aspect-ratio:1.25;min-height:280px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* subjects */
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:22px 20px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s;margin-top:14px}
+.card::before{content:"";position:absolute;left:-1px;top:-15px;width:84px;height:16px;background:var(--c);border-radius:8px 8px 0 0}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px -12px rgb(0 0 0/.25);outline:none}
+.card:focus-visible{border-color:var(--pen)}
+.card h3{margin:0;font-size:19px;font-weight:700}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.meter{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--c)}
+.mrow{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);white-space:nowrap}
+
+/* notes */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.notes{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+background-image:repeating-linear-gradient(var(--paper) 0 71px,var(--rule) 71px 72px)}
+.notes li a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;min-height:72px;text-decoration:none;border-left:3px solid transparent}
+.notes li a:hover,.notes li a:focus-visible{border-left-color:var(--pen);background:color-mix(in srgb,var(--pen) 5%,transparent);outline:none}
+.notes time{font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.notes strong{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notes small{color:var(--soft);font-size:13px}
+.tag{font-size:13px;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--c) 22%,transparent);white-space:nowrap}
+.empty{padding:40px 20px;text-align:center;color:var(--soft)}
+.side{display:flex;flex-direction:column;gap:28px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{margin:0 0 12px;font-size:17px}
+.heat{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:3px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--rule)}
+.heat i[data-v="1"]{background:color-mix(in srgb,var(--pen) 30%,var(--rule))}
+.heat i[data-v="2"]{background:color-mix(in srgb,var(--pen) 60%,var(--rule))}
+.heat i[data-v="3"]{background:var(--pen)}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{font:inherit;font-size:14px;border:0;background:var(--rule);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px}
+.tags button:hover{background:var(--hl);color:var(--hlink)}
+.memo{font-size:26px;line-height:1.3;margin:0}
+.note-s{font-size:13px;color:var(--soft);margin:14px 0 0}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links a:not(.k){display:none}.notes li a{grid-template-columns:minmax(0,1fr) auto;padding:12px 16px}.notes time{grid-column:1/-1;margin-bottom:-10px}.stats{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ink{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s .3s ease forwards}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>공부 노트</a>
+    <div class="links">
+      <a href="#subjects">과목</a>
+      <a class="k" href="#recent">최근 노트</a>
+      <a href="#log">공부 기록</a>
+      <a href="#about">소개</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="hand" style="font-size:26px;margin:0 0 4px">오늘도 한 페이지씩.</p>
+      <h1>배운 것을 <mark>내 말로</mark> 다시 쓰는 공부 노트</h1>
+      <p class="lead">강의와 책에서 배운 내용을 정리하고, 헷갈렸던 부분과 다시 봐야 할 것들을 모아 두는 곳입니다.</p>
+      <form class="search" id="searchForm" role="search">
+        <label for="q" style="position:absolute;left:-9999px">노트 검색</label>
+        <input id="q" type="search" placeholder="노트 제목이나 태그로 검색" autocomplete="off">
+      </form>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 500 400">
+        <defs>
+          <pattern id="lines" width="10" height="22" patternUnits="userSpaceOnUse"><rect width="10" height="22" fill="var(--paper)"/><line x1="0" y1="21.5" x2="10" y2="21.5" stroke="var(--rule)" stroke-width="1"/></pattern>
+          <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-opacity=".16"/></filter>
+        </defs>
+        <!-- tabs -->
+        <g id="tabs"></g>
+        <!-- book -->
+        <g filter="url(#sh)">
+          <path d="M30 70 Q140 52 250 74 L250 372 Q140 350 30 368 Z" fill="url(#lines)" stroke="var(--line)"/>
+          <path d="M470 70 Q360 52 250 74 L250 372 Q360 350 470 368 Z" fill="url(#lines)" stroke="var(--line)"/>
+        </g>
+        <path d="M250 74 L250 372" stroke="var(--line)" stroke-width="3"/>
+        <line x1="62" y1="80" x2="62" y2="356" stroke="#f2a7a7" stroke-width="1.5" opacity=".7"/>
+        <!-- left page -->
+        <text x="76" y="112" font-family="Gothic A1" font-weight="800" font-size="19" fill="var(--ink)">TCP 3-way handshake</text>
+        <rect x="76" y="128" width="120" height="11" fill="var(--hl)" opacity=".85" rx="2"/>
+        <text x="76" y="137" font-family="Gothic A1" font-size="12" fill="var(--ink)">SYN → SYN-ACK → ACK</text>
+        <g stroke="var(--soft)" stroke-width="3" stroke-linecap="round" opacity=".45">
+          <line x1="76" y1="170" x2="226" y2="170"/><line x1="76" y1="192" x2="206" y2="192"/><line x1="76" y1="214" x2="222" y2="214"/>
+        </g>
+        <!-- arrows diagram -->
+        <g stroke="var(--pen)" stroke-width="2" fill="none" class="ink" stroke-linecap="round">
+          <line x1="90" y1="240" x2="90" y2="340"/><line x1="210" y1="240" x2="210" y2="340"/>
+          <path d="M90 258 L210 276 M200 270 L210 276 L199 280"/>
+          <path d="M210 290 L90 308 M101 302 L90 308 L101 312"/>
+          <path d="M90 320 L210 338 M200 332 L210 338 L199 342"/>
+        </g>
+        <!-- right page -->
+        <text x="276" y="112" font-family="Nanum Pen Script" font-size="28" fill="var(--pen)">헷갈린 점!</text>
+        <g stroke="var(--soft)" stroke-width="3" stroke-linecap="round" opacity=".45">
+          <line x1="276" y1="148" x2="440" y2="148"/><line x1="276" y1="170" x2="420" y2="170"/><line x1="276" y1="192" x2="436" y2="192"/><line x1="276" y1="236" x2="430" y2="236"/><line x1="276" y1="258" x2="400" y2="258"/>
+        </g>
+        <ellipse cx="350" cy="170" rx="82" ry="18" fill="none" stroke="var(--pen)" stroke-width="2" class="ink" transform="rotate(-3 350 170)"/>
+        <text x="282" y="312" font-family="Nanum Pen Script" font-size="24" fill="var(--pen)" transform="rotate(-4 282 312)">→ 시험 전에 다시 보기</text>
+        <!-- check box -->
+        <rect x="276" y="330" width="16" height="16" rx="3" fill="none" stroke="var(--pen)" stroke-width="2"/>
+        <path d="M279 338 l4 4 l8 -10" stroke="var(--pen)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- pen -->
+        <g transform="rotate(32 420 330)">
+          <rect x="392" y="260" width="20" height="150" rx="6" fill="var(--pen)"/>
+          <rect x="392" y="300" width="20" height="10" fill="var(--hl)"/>
+          <path d="M392 410 L402 436 L412 410 Z" fill="var(--ink)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="subjects" style="background:var(--paper);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>과목</h2>
+    <p class="sub">탭을 눌러 과목별 노트로 이동합니다.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="recent">
+  <div class="wrap two">
+    <div>
+      <h2>최근 노트</h2>
+      <p class="sub" id="resultInfo">최근에 정리한 노트입니다.</p>
+      <div class="filters" id="filters" role="group" aria-label="과목 필터"></div>
+      <ul class="notes" id="notes"></ul>
+    </div>
+    <aside class="side" id="log">
+      <div class="box">
+        <h3>공부 기록</h3>
+        <div class="heat" id="heat" role="img" aria-label="최근 18주 동안의 공부 기록"></div>
+        <div class="legend"><span>18주 전</span><span id="streak"></span><span>오늘</span></div>
+      </div>
+      <div class="box">
+        <h3>태그</h3>
+        <div class="tags" id="tags"></div>
+      </div>
+      <div class="box">
+        <h3>이번 주 목표</h3>
+        <p class="memo hand">자료구조 트리 단원 끝내기,<br>네트워크 4장 요약하기</p>
+      </div>
+      <p class="note-s">페이지의 과목·노트·기록은 예시 내용입니다.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="about">
+  <div class="wrap">
+    <span>공부 노트 · 배운 것을 기록하는 개인 공간</span>
+    <span>마지막 업데이트 2026.11.27</span>
+  </div>
+</footer>
+
+<script>
+{
+const subjects=[
+ {id:"ds",name:"자료구조·알고리즘",desc:"배열부터 그래프까지, 문제 풀이 기록과 함께",c:"#4f7cff",done:62},
+ {id:"os",name:"운영체제",desc:"프로세스, 스레드, 메모리 관리, 동기화",c:"#ff8a5b",done:45},
+ {id:"net",name:"컴퓨터 네트워크",desc:"OSI 계층, TCP/IP, HTTP와 웹의 동작",c:"#29b38a",done:38},
+ {id:"db",name:"데이터베이스",desc:"관계형 모델, SQL, 정규화, 트랜잭션",c:"#b36bff",done:71},
+ {id:"en",name:"영어",desc:"기술 문서 읽기, 자주 쓰는 표현 정리",c:"#f2b705",done:30},
+ {id:"math",name:"선형대수",desc:"벡터와 행렬, 고유값, 머신러닝을 위한 기초",c:"#ff5d8f",done:20}];
+const notes=[
+ {s:"net",t:"TCP 3-way handshake와 4-way handshake",d:"2026-11-26",tags:["TCP","연결"],m:6},
+ {s:"ds",t:"이진 탐색 트리의 삽입과 삭제",d:"2026-11-25",tags:["트리","재귀"],m:9},
+ {s:"db",t:"트랜잭션 격리 수준 정리",d:"2026-11-23",tags:["트랜잭션","동시성"],m:7},
+ {s:"os",t:"뮤텍스와 세마포어의 차이",d:"2026-11-21",tags:["동기화","동시성"],m:5},
+ {s:"ds",t:"다익스트라 알고리즘",d:"2026-11-19",tags:["그래프","최단경로"],m:8},
+ {s:"en",t:"기술 문서에서 자주 보이는 표현 20개",d:"2026-11-18",tags:["어휘"],m:4},
+ {s:"math",t:"고유값과 고유벡터의 직관",d:"2026-11-15",tags:["행렬"],m:10},
+ {s:"db",t:"정규화: 1NF부터 BCNF까지",d:"2026-11-12",tags:["정규화"],m:8}];
+const byId=Object.fromEntries(subjects.map(s=>[s.id,s]));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+$("stats").innerHTML=[[notes.length*7,"작성한 노트"],[subjects.length,"공부 중인 과목"],[23,"연속 공부일"]]
+ .map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+$("grid").innerHTML=subjects.map(s=>{
+ const n=notes.filter(x=>x.s===s.id).length*5+3;
+ return `<a class="card" href="#recent" data-s="${s.id}" style="--c:${s.c}">
+  <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+  <div class="meter"><i style="width:${s.done}%"></i></div>
+  <div class="mrow"><span>노트 ${n}개</span><span>진도 ${s.done}%</span></div></a>`}).join("");
+
+// tabs on notebook
+$("tabs").innerHTML=subjects.slice(0,5).map((s,i)=>`<rect x="452" y="${92+i*52}" width="34" height="38" rx="6" fill="${s.c}"/>`).join("");
+
+let cur="all",query="";
+$("filters").innerHTML=[{id:"all",name:"전체"},...subjects].map(s=>`<button class="chip" type="button" data-f="${s.id}" aria-pressed="${s.id==="all"}">${esc(s.name)}</button>`).join("");
+
+function render(){
+ const q=query.trim().toLowerCase();
+ const list=notes.filter(n=>(cur==="all"||n.s===cur)&&(!q||n.t.toLowerCase().includes(q)||n.tags.some(t=>t.toLowerCase().includes(q))||byId[n.s].name.includes(q)));
+ $("notes").innerHTML=list.length?list.map(n=>{const s=byId[n.s];const [y,m,d]=n.d.split("-");
+  return `<li><a href="#recent"><time datetime="${n.d}">${m}월 ${+d}일</time>
+   <span><strong>${esc(n.t)}</strong><small>${n.tags.map(t=>"#"+esc(t)).join(" ")} · ${n.m}분 분량</small></span>
+   <span class="tag" style="--c:${s.c}">${esc(s.name.split("·")[0])}</span></a></li>`}).join("")
+  :`<li class="empty">조건에 맞는 노트가 없어요. 다른 검색어를 입력해 보세요.</li>`;
+ $("resultInfo").textContent=q||cur!=="all"?`${list.length}개의 노트를 찾았어요.`:"최근에 정리한 노트입니다.";
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cur));
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.f;render()});
+$("grid").addEventListener("click",e=>{const a=e.target.closest(".card");if(a){cur=a.dataset.s;render()}});
+$("q").addEventListener("input",e=>{query=e.target.value;render()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();$("recent").scrollIntoView()});
+
+const allTags=[...new Set(notes.flatMap(n=>n.tags))];
+$("tags").innerHTML=allTags.map(t=>`<button type="button" data-t="${esc(t)}">#${esc(t)}</button>`).join("");
+$("tags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;query=b.dataset.t;$("q").value=query;cur="all";render()});
+
+// heatmap: deterministic sample data
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const cells=Array.from({length:126},(_,i)=>{const r=rnd();return i>102?(r<.15?2:3):r<.25?0:r<.55?1:r<.85?2:3});
+$("heat").innerHTML=cells.map(v=>`<i data-v="${v}"></i>`).join("");
+$("streak").textContent="23일 연속";
+
+render();
+}
+</script>
+</body>
+</html>
